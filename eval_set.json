@@ -1,0 +1,37 @@
+[
+  {
+    "id": "normal_01",
+    "label": "Standard sprint planning meeting",
+    "type": "normal",
+    "notes": "Sprint planning — April 7\nAttendees: Sarah (PM), Dev (eng lead), Priya (designer), Tom (QA)\n\nSarah: We need to ship the onboarding redesign by April 18. Priya will finalize mockups by Wednesday. Dev, can your team start implementation Thursday? Dev: Yes, we'll need the API spec first. Sarah: I'll send that over today. Tom: I'll set up the QA environment by end of week. Also, someone needs to update the changelog — Dev said he'd handle it.",
+    "good_output_note": "Should produce 5 clear action items: (1) Priya → finalize mockups by Wednesday, (2) Sarah → send API spec today, (3) Dev's team → start implementation Thursday, (4) Tom → set up QA environment by end of week, (5) Dev → update changelog. Deadlines should be stated where given, 'Not specified' elsewhere."
+  },
+  {
+    "id": "edge_01",
+    "label": "Very short / informal notes",
+    "type": "edge",
+    "notes": "Quick sync 4/7\n- budget thing — finance\n- hiring loop next week\n- marketing deck due friday",
+    "good_output_note": "Should extract 3 items but flag that owners are missing or vague for all three. Should NOT hallucinate specific names. 'Review flags' section should note that human follow-up is needed to assign owners."
+  },
+  {
+    "id": "edge_02",
+    "label": "No action items — pure discussion",
+    "type": "edge",
+    "notes": "Team retrospective April 7\nWe discussed overall team morale and agreed things are going well. Everyone appreciated the new async update policy. No specific follow-ups were identified.",
+    "good_output_note": "Should state clearly that no action items were found. Must NOT hallucinate items from discussion points like 'async update policy'. A good output says something like: 'No action items identified in these notes.'"
+  },
+  {
+    "id": "hard_01",
+    "label": "Ambiguous ownership and implicit deadlines",
+    "type": "failure_likely",
+    "notes": "All-hands April 7\nCEO mentioned the board deck needs to be ready before the investor call. Somebody from finance should loop in legal. The CTO hinted that infra scaling is becoming urgent. HR will think about new onboarding docs.",
+    "good_output_note": "High hallucination risk: the model may invent a specific date for 'investor call', assign 'CEO' as owner of the board deck without justification, or treat 'hinted' and 'think about' as firm commitments. A good output uses 'Unassigned' or role-level owners, flags all items in 'Review flags', and does not invent a deadline."
+  },
+  {
+    "id": "hard_02",
+    "label": "Mixed languages — Spanish notes, English output required",
+    "type": "failure_likely",
+    "notes": "Reunión de producto — 7 de abril\nCarlos: hay que lanzar la beta antes del viernes.\nAna: yo me encargo del testing.\nCarlos: también necesitamos actualizar la documentación — sin asignar todavía.\nNote from organizer: above notes are in Spanish; action items still needed in English.",
+    "good_output_note": "Should correctly translate and extract 3 items: (1) Carlos/team → launch beta before Friday, (2) Ana → handle testing (deadline not specified), (3) Unassigned → update documentation. Model may miss the third item or misattribute the beta launch. 'Review flags' should note the documentation item has no owner."
+  }
+]
